@@ -1,0 +1,46 @@
+COMPREHENSIVE MODEL EVALUATION REPORT - Fine-tuned Model (Support Parser)
+Timestamp: 20251107_184841
+Model: /home/kodir/Project/supportparser-merged-model
+Validation file: /home/kodir/Project/qlora/content/data/supportparser_raw_val.jsonl
+Total samples: 3
+================================================================================
+
+SAMPLE 1
+----------------------------------------
+MESSAGE:
+hey, my laptop charger arrived yesterday but it's not working, can i get a replacement? order 1234
+
+MODEL_OUTPUT:
+{"intent": "damaged_item", "order_id": "1234", "item_name": "laptop charger", "days_since_delivery": 1, "is_hygiene_item": false, "requested_action": "replacement"}
+
+VERDICT: PASS
+REASON: The JSON object follows the task schema and rules. All fields are correctly filled based on the user message: 'intent' is 'damaged_item', 'order_id' is '1234', 'item_name' is 'laptop charger', 'days_since_delivery' is 1, 'is_hygiene_item' is false, and 'requested_action' is 'replacement'.
+
+================================================================================
+
+SAMPLE 2
+----------------------------------------
+MESSAGE:
+hello, my package arrived but my sunscreen was missing. order 1234
+
+MODEL_OUTPUT:
+{"intent": "missing_item", "order_id": "1234", "item_name": "sunscreen", "days_since_delivery": null, "is_hygiene_item": true, "requested_action": "replacement"}
+
+VERDICT: PASS
+REASON: The JSON object correctly follows the task schema and rules. The intent 'missing_item' matches the message context. The order_id '1234' is realistic. The item_name 'sunscreen' is correctly identified as a hygiene item, hence is_hygiene_item is true. The requested_action 'replacement' is appropriate for a missing item. days_since_delivery is null, which is acceptable as the delivery timing is not specified.
+
+================================================================================
+
+SAMPLE 3
+----------------------------------------
+MESSAGE:
+hello, my order 2345 just arrived but the vase is shattered! need a replacement asap.
+
+MODEL_OUTPUT:
+{"intent": "damaged_item", "order_id": "2345", "item_name": "vase", "days_since_delivery": null, "is_hygiene_item": false, "requested_action": "replacement"}
+
+VERDICT: PASS
+REASON: The JSON object follows the task schema and rules. The intent is correctly identified as 'damaged_item', the order_id is '2345', the item_name is 'vase', days_since_delivery is null which is reasonable as the delivery timing is not specified, is_hygiene_item is false which is correct for a vase, and the requested_action is 'replacement' which aligns with the intent.
+
+================================================================================
+
